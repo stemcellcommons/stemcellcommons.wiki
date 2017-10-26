@@ -8,4 +8,4 @@ Deleting Refinery Platform application stack on AWS:
 1. If this was a temporary installation:
    1. delete both EBS and RDS snapshots that were created automatically when main stack was deleted
    1. delete storage stack (e.g., DevStemCellCommonsStorage)
-   1. delete all S3 buckets that were created when storage stack was created
+   1. delete all S3 buckets that were created by storage stack
