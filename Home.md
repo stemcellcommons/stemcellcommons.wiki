@@ -60,7 +60,7 @@ Configuring worker nodes:
 
 ### Refinery Platform
 Galaxy connection:
-1. Add a _Galaxy_Connector_ instance via Django admin UI:
+1. Add a _Galaxy_Connector_ instance via Django admin UI (/admin/galaxy_connector/instance/):
    * Base URL: `http://galaxy-{dev,test,prod}.aws.stemcellcommons.org`
    * Data URL: `datasets`
    * API URL: `api`
