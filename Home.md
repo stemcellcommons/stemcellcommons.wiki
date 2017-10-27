@@ -55,3 +55,15 @@ Configuring worker nodes:
    * Enter a desired instance type: `m4.2xlarge`
 1. Click _Start Additional Nodes_
 1. When the worker node finishes boot process perform additional steps as described above in the last item of "Creating a new cluster" section
+
+## Configuration
+
+### Refinery Platform
+Galaxy connection:
+1. Add a _Galaxy_Connector_ instance via Django admin UI:
+   * Base URL: `http://galaxy-{dev,test,prod}.aws.stemcellcommons.org`
+   * Data URL: `datasets`
+   * API URL: `api`
+   * API key: obtain from the Galaxy instance web UI after logging in
+   * Description: <name of the CloudMan cluster>
+1. Create a workflow engine: `manage.py create_workflowengine <instance_id> <group_name>` (where `instance_id` is the Galaxy_Connector instance ID from above and `group_name` is usually `Public`)
