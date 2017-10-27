@@ -1,6 +1,8 @@
 ## Operations
 
 ### Refinery Platform
+Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
+
 Creating Refinery Platform application stack on AWS:
 1. Edit `deployment/aws-config/tags.yaml` and `deployment/aws-config/config.yaml`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
@@ -16,6 +18,10 @@ Deleting Refinery Platform application stack on AWS:
    1. delete both EBS and RDS snapshots that were created automatically when main stack was deleted
    1. delete storage stack (e.g., DevStemCellCommonsStorage)
    1. delete all S3 buckets that were created by storage stack
+
+Importing Galaxy workflows:
+1. Delete existing workflows
+1. SSH into the web instance and run: `manage.py generate_tool_definitions`
 
 ### Galaxy CloudMan
 [CloudMan release 16.03](https://github.com/galaxyproject/cloudman/releases/tag/16.03) (AMI 16.03) with Galaxy release 16.01
