@@ -19,10 +19,6 @@ Deleting Refinery Platform application stack on AWS:
    1. delete storage stack (e.g., DevStemCellCommonsStorage)
    1. delete all S3 buckets that were created by storage stack
 
-Importing Galaxy workflows:
-1. Delete existing workflows
-1. SSH into the web instance and run: `manage.py generate_tool_definitions`
-
 ### Galaxy CloudMan
 [CloudMan release 16.03](https://github.com/galaxyproject/cloudman/releases/tag/16.03) (AMI 16.03) with Galaxy release 16.01
 
@@ -73,3 +69,7 @@ Galaxy connection:
    * API key: obtain from the Galaxy instance web UI after logging in
    * Description: <name of the CloudMan cluster>
 1. Create a workflow engine: `manage.py create_workflowengine <instance_id> <group_name>` (where `instance_id` is the Galaxy_Connector instance ID from above and `group_name` is usually `Public`)
+
+Importing Galaxy workflows:
+1. Delete existing workflows
+1. SSH into the web instance and run: `manage.py generate_tool_definitions`
