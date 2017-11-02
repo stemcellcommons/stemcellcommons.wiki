@@ -25,15 +25,15 @@ Deleting Refinery Platform application stack on AWS:
 Creating a new cluster:
 1. Open http://cloudman.aws.stemcellcommons.org/launch in your browser
 1. Fill out the following fields:
-  * Access key
-  * Secret key
-  * Cluster name - _Specify a new name_ (will be used to name EC2 instances used by the cluster)
-  * Password (for access to CloudMan Admin Console)
-  * Cluster type - _Do not set cluster type now_
-  * Show advanced startup options:
-    * EBS-optimized: _select_
-    * Key pair - _click to fetch_ (select your SSH key pair)
-    * Shared cluster string: `cm-656633c6a81b5f6e5d1d9e79233e680a/shared/2017-10-25--22-50`
+   * Access key
+   * Secret key
+   * Cluster name - _Specify a new name_ (will be used to name EC2 instances used by the cluster)
+   * Password (for access to CloudMan Admin Console)
+   * Cluster type - _Do not set cluster type now_
+   * Show advanced startup options:
+     * EBS-optimized: _select_
+     * Key pair - _click to fetch_ (select your SSH key pair)
+     * Shared cluster string: `cm-656633c6a81b5f6e5d1d9e79233e680a/shared/2017-10-25--22-50`
 1. Click _Create a cluster_ button
 1. On the next screen click the IP address to access the cluster when it becomes available
 1. Add cluster name to the newly created Galaxy EBS volume using AWS console
@@ -41,7 +41,7 @@ Creating a new cluster:
 1. It will take a few minutes for all the applications to get setup and once that is done, a message popup will inform you that the cluster is ready for use
 1. Set the name of the Galaxy EBS volume to the name of the cluster using the AWS console (this makes it a lot easier to identify them later)
 1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
-1. SSH in to the master node and perform the following additional steps (temporarily required due to a [problem starting CloudMan process](https://github.com/galaxyproject/cloudman/issues/74)):
+1. SSH into the master node and perform the following additional steps (temporarily required due to a [problem starting CloudMan process](https://github.com/galaxyproject/cloudman/issues/74)):
 ```bash
 sudo su -
 . /opt/cloudman/boot/.venv/bin/activate
