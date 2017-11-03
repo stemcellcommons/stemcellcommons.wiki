@@ -89,7 +89,8 @@ Galaxy connection:
 
 Importing Galaxy workflows:
 1. Delete existing workflows
-1. SSH into the web instance and run: `manage.py generate_tool_definitions`
+1. SSH into the web instance and run: `./manage.py generate_tool_definitions`
+If any workflows are skipped because they already exists then either remove ToolDefinition object using the Django admin console (`/admin/tool_manager/tooldefinition/`) and repeat the last step above or run `./manage.py generate_tool_definitions --force` (that should do the same thing)
 
 ### Galaxy
 Setting up a new template cluster from scratch:
