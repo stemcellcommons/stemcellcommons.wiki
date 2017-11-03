@@ -94,3 +94,34 @@ Setting up a new shared cluster (from an existing template cluster):
 1. Make sure that the data volume is not in use before creating the snapshot (log out from master instance)
 1. Share the cluster
 1. Update Github wiki with the new info (shared string, etc)
+
+Updates for `/mnt/galaxy/galaxy-app/config/job_conf.xml` (using m4.2xlarge workers):
+```
+        <destination id="slurm_multicore" runner="slurm">
+            <param id="nativeSpecification">--ntasks=8 --nodes=1</param>
+        </destination>
+        <destination id="slurm_io" runner="slurm"/>
+        <destination id="slurm_multicore_io" runner="slurm">
+            <param id="nativeSpecification">--ntasks=8 --nodes=1</param>
+        </destination>
+        <destination id="slurm_memory" runner="slurm">
+            <param id="nativeSpecification">--mem=25000</param>
+        </destination>
+    <limits>
+        <limit type="destination_total_concurrent_jobs" id="slurm_io">1</limit>
+        <limit type="destination_total_concurrent_jobs" id="slurm_multicore_io">1</limit>
+    </limits>
+    <tools>
+        <tool id="upload1" destination="slurm_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc" destination="slurm_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/kevyin/fastq_groomer_parallel/fastq_groomer_parallel" destination="slurm_multicore_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/devteam/bowtie_wrappers/bowtie_wrapper" destination="slurm_multicore_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/devteam/sam_to_bam/sam_to_bam" destination="slurm_multicore_io"/>
+        <tool id="wig_to_bigWig" destination="slurm_memory"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/devteam/bowtie2/bowtie2" destination="slurm_multicore_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic" destination="slurm_multicore_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/scottx611x/tophat2_with_gene_annotations/tophat2" destination="slurm_multicore_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/devteam/tophat2/tophat2" destination="slurm_multicore_io"/>
+        <tool id="toolshed.g2.bx.psu.edu/repos/yhoogstrate/featurecounts/featurecounts" destination="slurm_multicore"/>
+    </tools>
+```
