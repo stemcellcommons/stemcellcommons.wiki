@@ -73,3 +73,24 @@ Galaxy connection:
 Importing Galaxy workflows:
 1. Delete existing workflows
 1. SSH into the web instance and run: `manage.py generate_tool_definitions`
+
+### Galaxy
+Setting up a new template cluster from scratch:
+1. Launch a new cluster using an existing image and flavor in SCC CloudLaunch instance or use the main instance to use a new image and flavor (see Cloud Launch notes for details)
+1. Register `refinery @ stemcellcommons.org` user and add to the admin list (via CloudMan Admin Console)
+1. Disable user account registrations (`allow_user_creation = False`) in `/mnt/galaxy/galaxy-app/config/galaxy.ini`
+1. Create an image and flavor with the custom genome volume snapshot ID in SCC CloudLaunch instance
+1. Install tools (with dependencies) for all the workflows
+1. Install and import workflows (install tools automatically into the Stem Cell Commons section; might need to add it first):
+   * [Refinery test](https://testtoolshed.g2.bx.psu.edu/view/refinery-platform/refinery_test_workflows)
+   * [FastQC](https://toolshed.g2.bx.psu.edu/view/stemcellcommons/fastqc_workflow)
+   * [ChIP-seq](https://toolshed.g2.bx.psu.edu/view/stemcellcommons/chipseq_workflows) for hg19, mm10, danRer7
+   * [RNA-seq](https://toolshed.g2.bx.psu.edu/view/stemcellcommons/rnaseq_workflows) single end and paired end for hg19, mm10
+1. Load sample data and test all workflows
+
+Setting up a new shared cluster (from an existing template cluster):
+1. Purge all histories, libraries and data sets; recalculate data usage for refinery@stemcellcommons.org user
+1. Turn autoscaling off and remove all worker nodes (optional?)
+1. Make sure that the data volume is not in use before creating the snapshot (log out from master instance)
+1. Share the cluster
+1. Update Github wiki with the new info (shared string, etc)
