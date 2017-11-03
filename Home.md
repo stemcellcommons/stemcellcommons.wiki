@@ -125,3 +125,34 @@ Updates for `/mnt/galaxy/galaxy-app/config/job_conf.xml` (using m4.2xlarge worke
         <tool id="toolshed.g2.bx.psu.edu/repos/yhoogstrate/featurecounts/featurecounts" destination="slurm_multicore"/>
     </tools>
 ```
+
+Tool config customizations:
+
+Bowtie
+
+`tool-data/shed_tool_data/toolshed.g2.bx.psu.edu/repos/devteam/bowtie_wrappers/df86f29bedee/bowtie_indices.loc`:
+```
+hg19    hg19    Human (hg19)    /mnt/galaxyIndices/hg19/bowtie_index/hg19
+mm10    mm10    Mouse (mm10)    /mnt/galaxyIndices/mm10/bowtie_index/mm10
+danRer7 danRer7 Zebrafish (danRer7)     /mnt/galaxyIndices/danRer7/bowtie_index/danRer7
+```
+
+Tophat2
+* add Tophat2 gene annotations using Galaxy admin UI (Local Data -> Gene Annotation Fetch)
+* `tool-data/shed_tool_data/toolshed.g2.bx.psu.edu/repos/scottx611x/data_manager_fetch_gene_annotation/16e961b2f35c/gene_annotation.loc`:
+```
+Human (hg19) UCSC - http://data.cloud.refinery-platform.org.s3.amazonaws.com/data/reference/hg19_genes.gtf
+Human (hg19) Ensembl - http://data.cloud.refinery-platform.org.s3.amazonaws.com/data/reference/hg19_transcriptome.gff
+Mouse (mm10) UCSC - http://data.cloud.refinery-platform.org.s3.amazonaws.com/data/reference/mm10_genes.gtf
+Mouse (mm10) Ensembl - http://data.cloud.refinery-platform.org.s3.amazonaws.com/data/reference/mm10_transcriptome.gff
+```
+
+FeatureCounts
+
+`tool-data/shed_tool_data/toolshed.g2.bx.psu.edu/repos/yhoogstrate/featurecounts/e04fbcc4e91a/gene_sets.loc`:
+```
+Human (hg19) UCSC    hg19-ucsc       /mnt/galaxy/indices/gene_annotations/hg19_genes.gtf     ucsc    http://genome.ucsc.edu/
+Human (hg19) Ensembl    hg19-ensembl    /mnt/galaxy/indices/gene_annotations/hg19_transcriptome.gff     ensembl http://www.ensembl.org/info/data/ftp/index.html
+Mouse (mm10) UCSC       mm10-ucsc       /mnt/galaxy/indices/gene_annotations/mm10_genes.gtf     ucsc    http://genome.ucsc.edu/
+Mouse (mm10) Ensembl    mm10-ensembl    /mnt/galaxy/indices/gene_annotations/mm10_transcriptome.gff     ensemble        http://www.ensembl.org/info/data/ftp/index.html
+```
