@@ -33,7 +33,7 @@ Creating a new cluster:
    * Show advanced startup options:
      * EBS-optimized: _select_
      * Key pair - _click to fetch_ (select your SSH key pair)
-     * Shared cluster string: `cm-656633c6a81b5f6e5d1d9e79233e680a/shared/2017-10-25--22-50`
+     * Shared cluster string: `cm-656633c6a81b5f6e5d1d9e79233e680a/shared/2017-11-03--18-35`
 1. Click _Create a cluster_ button
 1. On the next screen click the IP address to access the cluster when it becomes available
 1. Add cluster name to the newly created Galaxy EBS volume using AWS console
