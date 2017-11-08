@@ -40,7 +40,6 @@ Creating a new cluster:
 1. In the new window or tab, log in with the username `ubuntu` and the password you have chosen previously
 1. It will take a few minutes for all the applications to get setup and once that is done, a message popup will inform you that the cluster is ready for use
 1. Set the name of the Galaxy EBS volume to the name of the cluster using the AWS console (this makes it a lot easier to identify them later)
-1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
 
 The following steps are temporarily required due to a [problem starting CloudMan process](https://github.com/galaxyproject/cloudman/issues/74):
 1. SSH into the master node and perform the following additional steps:
@@ -54,6 +53,7 @@ sh /mnt/cm/run.sh --daemon --log-file=/var/log/cloudman/cloudman.log
 2. Shut down the cluster
 3. Replace `cm.tar.gz` with `https://cloudman.s3.amazonaws.com/cm16.tar.gz` in the cluster bucket
 4. Re-launch the cluster by follow instructions below
+5. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
 
 Launching an existing cluster:
 1. Open http://cloudman.aws.stemcellcommons.org/launch in your browser
@@ -66,6 +66,7 @@ Launching an existing cluster:
     * EBS-optimized: _select_
     * Key pair - _click to fetch_ (select your SSH key pair)
 1. Click _Create a cluster_ button
+1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
 
 Configuring worker nodes:
 1. In CloudMan console click on _Add worker nodes_ then set:
