@@ -58,11 +58,11 @@ sh /mnt/cm/run.sh --daemon --log-file=/var/log/cloudman/cloudman.log
 Launching an existing cluster:
 1. Open http://cloudman.aws.stemcellcommons.org/launch in your browser
 1. Fill out the following fields:
-  * Access key
-  * Secret key
-  * Cluster name - _Choose a saved cluster_ (select the name of a cluster you've created previously)
-  * Password (for access to CloudMan Admin Console)
-  * Show advanced startup options:
+   * Access key
+   * Secret key
+   * Cluster name - _Choose a saved cluster_ (select the name of a cluster you've created previously)
+   * Password (for access to CloudMan Admin Console)
+   * Show advanced startup options:
     * EBS-optimized: _select_
     * Key pair - _click to fetch_ (select your SSH key pair)
 1. Click _Create a cluster_ button
