@@ -74,14 +74,6 @@ Configuring worker nodes:
    * Type of underlying instance(s) - _Custom instance type_
    * Enter a desired instance type: `m4.2xlarge`
 1. Click _Start Additional Nodes_
-1. When the worker node finishes boot process, SSH in and run:
-```bash
-sudo su -
-. /opt/cloudman/boot/.venv/bin/activate
-pip install -U pip setuptools
-pip install -r /mnt/cm/requirements.txt
-sh /mnt/cm/run.sh --daemon --log-file=/var/log/cloudman/cloudman.log
-```
 
 ## Configuration
 
