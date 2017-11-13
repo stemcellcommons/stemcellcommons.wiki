@@ -42,7 +42,7 @@ Creating a new cluster:
 1. Set the name of the Galaxy EBS volume to the name of the cluster using the AWS console (this makes it a lot easier to identify them later)
 
 The following steps are temporarily required due to a [problem starting CloudMan process](https://github.com/galaxyproject/cloudman/issues/74):
-1. SSH into the master node and perform the following additional steps:
+1. SSH into the master node and run:
 ```bash
 sudo su -
 . /opt/cloudman/boot/.venv/bin/activate
@@ -52,7 +52,7 @@ sh /mnt/cm/run.sh --daemon --log-file=/var/log/cloudman/cloudman.log
 ```
 2. Shut down the cluster
 3. Replace `cm.tar.gz` with `https://cloudman.s3.amazonaws.com/cm16.tar.gz` in the cluster bucket
-4. Re-launch the cluster by follow instructions below
+4. Re-launch the cluster by following instructions below
 5. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
 
 Launching an existing cluster:
@@ -74,7 +74,14 @@ Configuring worker nodes:
    * Type of underlying instance(s) - _Custom instance type_
    * Enter a desired instance type: `m4.2xlarge`
 1. Click _Start Additional Nodes_
-1. When the worker node finishes boot process perform additional steps as described above in the last item of "Creating a new cluster" section
+1. When the worker node finishes boot process, SSH in and run:
+```bash
+sudo su -
+. /opt/cloudman/boot/.venv/bin/activate
+pip install -U pip setuptools
+pip install -r /mnt/cm/requirements.txt
+sh /mnt/cm/run.sh --daemon --log-file=/var/log/cloudman/cloudman.log
+```
 
 ## Configuration
 
