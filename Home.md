@@ -4,8 +4,9 @@
 Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
 
 Creating Refinery Platform application stack on AWS:
-1. Edit `deployment/aws-config/tags.yaml` and `deployment/aws-config/config.yaml`
+1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
+1. Edit `deployment/aws-config/tags.yaml` and `deployment/aws-config/config.yaml`
 1. Create storage stack (if doesn't exist): `python deployment/stack-s3.py`
 1. Create main stack: `python deployment/stack.py create`
 1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (refinery-{dev,test,beta}.aws.stemcellcommons.org) to the corresponding ELB address
