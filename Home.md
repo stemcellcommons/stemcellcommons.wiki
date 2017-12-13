@@ -91,6 +91,7 @@ Galaxy connection:
 Importing Galaxy workflows:
 1. Delete existing workflows
 1. SSH into the web instance and run: `./manage.py load_tools --workflows`
+
 If any workflows are skipped because they already exists then either remove ToolDefinition object using the Django admin console (`/admin/tool_manager/tooldefinition/`) and repeat the last step above or run `./manage.py load_tools --workflows --force` (that should do the same thing) [source](https://github.com/refinery-platform/refinery-platform/pull/2374)
 
 ### Galaxy
