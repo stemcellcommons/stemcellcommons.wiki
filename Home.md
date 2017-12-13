@@ -1,8 +1,6 @@
 ## Operations
 
 ### Refinery Platform
-Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
-
 Creating Refinery Platform application stack on AWS:
 1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
@@ -78,6 +76,7 @@ Configuring worker nodes:
 1. Click _Start Additional Nodes_
 
 ## Configuration
+Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
 
 ### Refinery Platform
 Galaxy connection:
@@ -91,8 +90,8 @@ Galaxy connection:
 
 Importing Galaxy workflows:
 1. Delete existing workflows
-1. SSH into the web instance and run: `./manage.py generate_tool_definitions`
-If any workflows are skipped because they already exists then either remove ToolDefinition object using the Django admin console (`/admin/tool_manager/tooldefinition/`) and repeat the last step above or run `./manage.py generate_tool_definitions --force` (that should do the same thing)
+1. SSH into the web instance and run: `./manage.py load_tools --workflows`
+If any workflows are skipped because they already exists then either remove ToolDefinition object using the Django admin console (`/admin/tool_manager/tooldefinition/`) and repeat the last step above or run `./manage.py load_tools --workflows --force` (that should do the same thing) [source](https://github.com/refinery-platform/refinery-platform/pull/2374)
 
 ### Galaxy
 Setting up a new template cluster from scratch:
