@@ -11,6 +11,7 @@ Creating Refinery Platform application stack on AWS:
 1. `cd ../../`
 1. Create main stack: `python stack.py create`
 1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`refinery-{dev,test,beta}.aws.stemcellcommons.org`) to the corresponding ELB address
+1. SSH into the EC2 instance as user `ubuntu` and run Django database migrations in interactive mode to make sure stale [ContentType](https://docs.djangoproject.com/en/1.7/ref/contrib/contenttypes/) instances are deleted: `workon refinery-platform` followed by `manage.py migrate`
 
 Deleting Refinery Platform application stack on AWS:
 1. Open AWS Console
