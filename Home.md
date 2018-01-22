@@ -6,9 +6,11 @@ Creating Refinery Platform application stack on AWS:
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment`
 1. Edit `aws-config/tags.yaml` and `aws-config/config.yaml`
-1. Create storage stack (if doesn't exist): `python stack-s3.py`
+1. `cd terraform/live`
+1. Build/update storage infrastructure: `terraform plan` followed by `terraform apply`
+1. `cd ../../`
 1. Create main stack: `python stack.py create`
-1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (refinery-{dev,test,beta}.aws.stemcellcommons.org) to the corresponding ELB address
+1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`refinery-{dev,test,beta}.aws.stemcellcommons.org`) to the corresponding ELB address
 
 Deleting Refinery Platform application stack on AWS:
 1. Open AWS Console
