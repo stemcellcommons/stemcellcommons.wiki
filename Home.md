@@ -19,8 +19,7 @@ Deleting Refinery Platform application stack on AWS:
 1. Delete main CloudFormation stack (e.g., DevStemCellCommons)
 1. If this was a temporary installation:
    1. delete both EBS and RDS snapshots that were created automatically when main stack was deleted
-   1. delete storage stack (e.g., DevStemCellCommonsStorage)
-   1. delete all S3 buckets that were created by storage stack
+   1. delete storage infrastructure: `terraform plan -destroy` followed by `terraform destroy`
 
 ### Galaxy CloudMan
 [CloudMan release 16.03](https://github.com/galaxyproject/cloudman/releases/tag/16.03) (AMI 16.03) with Galaxy release 16.01
