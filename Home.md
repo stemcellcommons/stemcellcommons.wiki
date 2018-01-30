@@ -76,6 +76,8 @@ Configuring worker nodes:
    * Number of nodes to start: `1`
    * Type of underlying instance(s) - _Custom instance type_
    * Enter a desired instance type: `m4.2xlarge`
+   * Check _Use Spot instances_
+   * Enter max spot instance price: 0.40
 1. Click _Start Additional Nodes_
 
 ## Configuration
