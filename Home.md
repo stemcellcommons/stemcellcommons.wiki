@@ -6,6 +6,7 @@ Creating Refinery Platform application stack on AWS:
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment/terraform/live`
 1. Switch to the correct workspace (or create one if necessary): `terraform workspace select scc-dev`
+1. Edit `terraform.tfvars`
 1. Build/update storage infrastructure: `terraform plan` followed by `terraform apply`
 1. `cd ../../`
 1. Edit `aws-config/tags.yaml` and `aws-config/config.yaml`
