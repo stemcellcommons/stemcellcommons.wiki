@@ -7,7 +7,7 @@ Creating Refinery Platform application stack on AWS:
 1. `cd deployment/terraform/live`
 1. Switch to the correct workspace (or create one if necessary): `terraform workspace select <workspace-name>`
 1. Edit `terraform.tfvars`
-1. Build/update storage infrastructure: `terraform plan` followed by `terraform apply`
+1. Build/update storage infrastructure: `terraform plan` followed by `terraform apply` (if necessary)
 1. `cd ../../`
 1. Edit `aws-config/tags.yaml` and `aws-config/config.yaml`
 1. Create main stack: `python stack.py create`
