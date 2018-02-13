@@ -7,7 +7,7 @@ Creating Refinery Platform application stack on AWS:
 1. `cd deployment/terraform/live`
 1. Switch to the correct workspace (or create one if necessary): `terraform workspace select <workspace-name>`
 1. Edit `terraform.tfvars`
-1. Build/update storage infrastructure: `terraform plan` followed by `terraform apply` (if necessary)
+1. Build/update storage infrastructure: `terraform apply` (check that proposed actions are correct)
 1. `cd ../../`
 1. Edit `aws-config/tags.yaml` and `aws-config/config.yaml`
 1. Create main stack: `python stack.py create`
@@ -20,7 +20,7 @@ Deleting Refinery Platform application stack on AWS:
 1. Delete main CloudFormation stack (e.g., DevStemCellCommons)
 1. If this was a temporary installation:
    1. delete both EBS and RDS snapshots that were created automatically when main stack was deleted
-   1. delete storage infrastructure: `terraform plan -destroy` followed by `terraform destroy`
+   1. delete storage infrastructure: `terraform destroy` (check that proposed actions are correct)
 
 ### Galaxy CloudMan
 [CloudMan release 16.03](https://github.com/galaxyproject/cloudman/releases/tag/16.03) (AMI 16.03) with Galaxy release 16.01
