@@ -48,7 +48,8 @@ To start a cluster:
      * Enter a password
    * Click the toggle to show _Advanced CloudMan options_
    * Change _SLURM cluster with Galaxy_ to _Do not set up cluster type now_
-   * Shared cluster string: `cm-28d680029604c47e24c3a123ca3164aa/shared/2018-03-22--17-57`
+   * Shared cluster string:
+     * `cm-28d680029604c47e24c3a123ca3164aa/shared/2018-03-22--17-57`
    * What type of virtual hardware would you like to use?
      * _c4.xlarge_
    * Click the toggle to show _Advanced cloud launch options_
@@ -66,9 +67,6 @@ To start a cluster:
 1. Click the URL in the **Access address** column to access your cluster (you may have to wait a minute or two for it to become available)
 1. Enter username `ubuntu` and the password you have previously chosen into the authentication dialog box
 1. It will take a few minutes for all the applications to get setup and once that is done a message popup will inform you that the cluster is ready for use
-1. Click _Admin_ link to open the CloudMan Admin Console
-1. Click _Switch master to not run jobs_ link
-1. Return to the CloudMan Console
 1. Click _on_ link under _Autoscaling is off. Turn on?_
 1. In the _Autoscaling Configuration_ dialog box:
    * Minimum number of worker nodes to maintain: `0`
@@ -76,10 +74,12 @@ To start a cluster:
    * Type of Nodes(s): _Custom instance type_
    * Enter a desired instance type (eg, c3.xlarge): `m4.2xlarge`
    * Click _Turn autoscaling on_ button
-1. Add cluster name to the newly created Galaxy EBS volume using AWS console (this makes it a lot easier to identify them later)
+1. Click _Admin_ link to open the CloudMan Admin Console
+1. Click _Switch master to not run jobs_ link
+1. Add cluster name to the newly created Galaxy EBS volume using AWS console (for easier identification later)
 1. Open Route 53 dashboard in AWS console
-1. Switch to aws.stemcellcommons.org hosted zone
-1. Point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
+1. Switch to _aws.stemcellcommons.org_ hosted zone
+1. Point the CNAME record (example: `galaxy-test.aws.stemcellcommons.org`) to the hostname of the master node (to avoid data egress charges)
 
 ## Configuration
 Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
