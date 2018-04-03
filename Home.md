@@ -23,62 +23,63 @@ Deleting Refinery Platform application stack on AWS:
    1. delete storage infrastructure: `terraform destroy` (check that proposed actions are correct)
 
 ### Galaxy CloudMan
-[CloudMan release 16.03](https://github.com/galaxyproject/cloudman/releases/tag/16.03) (AMI 16.03) with Galaxy release 16.01
+[Release 17.05](https://github.com/galaxyproject/cloudman/releases/tag/17.05)
 
-Creating a new cluster:
-1. Open http://cloudman.aws.stemcellcommons.org/launch in your browser
-1. Fill out the following fields:
-   * Access key
-   * Secret key
-   * Cluster name - _Specify a new name_ (will be used to name EC2 instances used by the cluster)
-   * Password (for access to CloudMan Admin Console)
-   * Cluster type - _Do not set cluster type now_
-   * Show advanced startup options:
-     * EBS-optimized: _select_
-     * Key pair - _click to fetch_ (select your SSH key pair)
-     * Shared cluster string: `cm-656633c6a81b5f6e5d1d9e79233e680a/shared/2017-11-03--18-35`
-1. Click _Create a cluster_ button
-1. On the next screen click the IP address to access the cluster when it becomes available
-1. Add cluster name to the newly created Galaxy EBS volume using AWS console
-1. In the new window or tab, log in with the username `ubuntu` and the password you have chosen previously
-1. It will take a few minutes for all the applications to get setup and once that is done, a message popup will inform you that the cluster is ready for use
-1. Set the name of the Galaxy EBS volume to the name of the cluster using the AWS console (this makes it a lot easier to identify them later)
+Template cluster: `galaxy-1705-base`
 
-The following steps are temporarily required due to a [problem starting CloudMan process](https://github.com/galaxyproject/cloudman/issues/74):
-1. SSH into the master node and run:
-```bash
-sudo su -
-. /opt/cloudman/boot/.venv/bin/activate
-pip install -U pip setuptools
-pip install -r /mnt/cm/requirements.txt
-sh /mnt/cm/run.sh --daemon --log-file=/var/log/cloudman/cloudman.log
-```
-2. Shut down the cluster
-3. Replace `cm.tar.gz` with `https://cloudman.s3.amazonaws.com/cm16.tar.gz` in the cluster bucket
-4. Re-launch the cluster by following instructions below
-5. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
-
-Launching an existing cluster:
-1. Open http://cloudman.aws.stemcellcommons.org/launch in your browser
-1. Fill out the following fields:
-   * Access key
-   * Secret key
-   * Cluster name - _Choose a saved cluster_ (select the name of a cluster you've created previously)
-   * Password (for access to CloudMan Admin Console)
-   * Show advanced startup options:
-    * EBS-optimized: _select_
-    * Key pair - _click to fetch_ (select your SSH key pair)
-1. Click _Create a cluster_ button
-1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
-
-Configuring worker nodes:
-1. In CloudMan console click on _Add worker nodes_ then set:
-   * Number of nodes to start: `1`
-   * Type of underlying instance(s) - _Custom instance type_
-   * Enter a desired instance type: `m4.2xlarge`
-   * Check _Use Spot instances_
-   * Enter max spot instance price: 0.40
-1. Click _Start Additional Nodes_
+To start a cluster:
+1. Deploy Refinery first to create a VPC
+1. Open https://launch.usegalaxy.org/catalog/appliance/galaxy-cloud in your web browser
+1. On **Select Target Cloud** screen use the following fields:
+   * Which version of this appliance would you like to launch?
+     * _17.05_
+   * On which cloud would you like to launch your appliance?
+     * _Amazon US East 1 - N. Virginia_
+   * What type of credentials would you like to use?
+     * _Temporary Credentials_
+   * Amazon Web Services access key ID
+   * Amazon Web Services secret key
+1. Click **TEST AND USE THESE CREDENTIALS**
+1. Click **NEXT**
+1. On **Select Appliance Settings** screen:
+   * Provide a name for your deployment
+     * Enter a name, for example: `galaxy-1705-test` (will be used to name EC2 instances used by the cluster)
+   * What password would you like to use for this CloudMan instance?
+     * Enter a password
+   * Click the toggle to show _Advanced CloudMan options_
+   * Change _SLURM cluster with Galaxy_ to _Do not set up cluster type now_
+   * Shared cluster string: `cm-28d680029604c47e24c3a123ca3164aa/shared/2018-03-22--17-57`
+   * What type of virtual hardware would you like to use?
+     * _c4.xlarge_
+   * Click the toggle to show _Advanced cloud launch options_
+   * Which keypair would you like to use for this Virtual Machine?
+     * Select your keypair
+   * In which network would you like to place this Virtual Machine?
+     * Select the VPC created for Refinery instance that will use this cluster (example: _scc-test (terraform)_)
+   * In which subnet would you like to place this Virtual Machine?
+     * Select a public subnet (example: _scc-test (terraform public subnet)_)
+   * Which internet gateway would you like to use for internet connectivity?
+     * Select the gateway (there should be only one available, example: _scc-test (terraform) (igw-7144f909)_)
+   * Select _EBS Optimized_
+   * Click **LAUNCH**
+1. On the **Launch!** screen wait until the **Status** column shows: _RUNNING_
+1. Click the URL in the **Access address** column to access your cluster (you may have to wait a minute or two for it to become available)
+1. Enter username `ubuntu` and the password you have previously chosen into the authentication dialog box
+1. It will take a few minutes for all the applications to get setup and once that is done a message popup will inform you that the cluster is ready for use
+1. Click _Admin_ link to open the CloudMan Admin Console
+1. Click _Switch master to not run jobs_ link
+1. Return to the CloudMan Console
+1. Click _on_ link under _Autoscaling is off. Turn on?_
+1. In the _Autoscaling Configuration_ dialog box:
+   * Minimum number of worker nodes to maintain: `0`
+   * Maximum number of worker nodes to maintain: `2`
+   * Type of Nodes(s): _Custom instance type_
+   * Enter a desired instance type (eg, c3.xlarge): `m4.2xlarge`
+   * Click _Turn autoscaling on_ button
+1. Add cluster name to the newly created Galaxy EBS volume using AWS console (this makes it a lot easier to identify them later)
+1. Open Route 53 dashboard in AWS console
+1. Switch to aws.stemcellcommons.org hosted zone
+1. Point the CNAME record (galaxy-{dev,test,prod}.aws.stemcellcommons.org) to the hostname of the master node (to avoid data egress charges)
 
 ## Configuration
 Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
