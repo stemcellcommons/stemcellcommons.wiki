@@ -23,9 +23,7 @@ Deleting Refinery Platform application stack on AWS:
    1. delete storage infrastructure: `terraform destroy` (check that proposed actions are correct)
 
 ### Galaxy CloudMan
-[Release 17.05](https://github.com/galaxyproject/cloudman/releases/tag/17.05)
-
-Template cluster: `galaxy-1705-base`
+[Release 17.05](https://github.com/galaxyproject/cloudman/releases/tag/17.05), CloudLaunch v0.2 (using template cluster `galaxy-1705-base`)
 
 To start a cluster:
 1. Deploy Refinery first to create a VPC
