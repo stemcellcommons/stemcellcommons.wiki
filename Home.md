@@ -1,5 +1,27 @@
 ## Operations
 
+### Installation
+
+#### Local deployment
+Requirements: Python 2.7 with virtualenvwrapper, and Git
+```shell
+git clone git@github.com:refinery-platform/refinery-platform.git
+cd refinery-platform
+mkvirtualenv -a $(pwd) refinery-deployment
+pip install -r deployment/requirements.txt
+```
+
+#### AWS deployment
+Requirements: local deployment and Terraform
+```
+aws s3 mb s3://refinery-platform --region us-east-1
+aws s3api put-bucket-versioning \
+    --bucket refinery-platform --versioning-configuration Status=Enabled
+terraform init \
+    -backend-config="bucket=refinery-platform" \
+    -backend-config="region=us-east-1"
+```
+
 ### Refinery Platform
 Creating Refinery Platform application stack on AWS:
 1. Check out appropriate branch, e.g.: `git checkout master`
