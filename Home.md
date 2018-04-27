@@ -17,6 +17,7 @@ Requirements: local deployment and Terraform
 aws s3 mb s3://refinery-platform --region us-east-1
 aws s3api put-bucket-versioning \
     --bucket refinery-platform --versioning-configuration Status=Enabled
+cd deployment/terraform/live
 terraform init \
     -backend-config="bucket=refinery-platform" \
     -backend-config="region=us-east-1"
