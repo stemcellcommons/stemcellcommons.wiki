@@ -14,12 +14,10 @@ pip install -r deployment/requirements.txt
 #### AWS deployment
 Requirements: local deployment and Terraform
 ```shell
-aws s3 mb s3://refinery-platform --region us-east-1
-aws s3api put-bucket-versioning \
-    --bucket refinery-platform --versioning-configuration Status=Enabled
+aws s3 mb s3://stemcellcommons --region us-east-1
 cd deployment/terraform/live
 terraform init \
-    -backend-config="bucket=refinery-platform" \
+    -backend-config="bucket=stemcellcommons" \
     -backend-config="region=us-east-1"
 ```
 
@@ -28,7 +26,7 @@ Creating Refinery Platform application stack on AWS:
 1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment/terraform/live`
-1. Switch to the correct workspace (or create one if necessary): `terraform workspace select <workspace-name>`
+1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {scc-dev,scc-test,scc-prod}`
 1. Edit `terraform.tfvars`
 1. Build/update storage infrastructure: `terraform apply` (check that proposed actions are correct)
 1. `cd ../../`
