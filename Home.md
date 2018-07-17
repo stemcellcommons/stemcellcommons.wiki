@@ -202,3 +202,38 @@ Human (hg19) Ensembl    hg19-ensembl    /mnt/galaxy/indices/gene_annotations/hg1
 Mouse (mm10) UCSC       mm10-ucsc       /mnt/galaxy/indices/gene_annotations/mm10_genes.gtf     ucsc    http://genome.ucsc.edu/
 Mouse (mm10) Ensembl    mm10-ensembl    /mnt/galaxy/indices/gene_annotations/mm10_transcriptome.gff     ensemble        http://www.ensembl.org/info/data/ftp/index.html
 ```
+
+## AWS account setup
+
+### Failover site
+DNS:
+* `beta.stemcellcommon.org CNAME refinery-beta.aws.stemcellcommons.org` (Namecheap)
+* `refinery-beta.aws.stemcellcommons.org ALIAS <ELB name>`
+  * Routing Policy: Failover
+  * Failover Record Type: Primary
+  * Evaluate Target Health: Yes
+* `refinery-beta.aws.stemcellcommons.org ALIAS s3-website-us-east-1.amazonaws.com.`
+  * Routing Policy: Failover
+  * Failover Record Type: Secondary
+  * Evaluate Target Health: No
+
+S3 bucket with failover site contents:
+* beta.stemcellcommons.org.s3-website-us-east-1.amazonaws.com
+  * Enable website hosting
+  * Bucket Policy:
+```json
+{
+     "Version": "2012-10-17",
+     "Statement": [
+          {
+               "Sid": "Allow Public Access to All Objects",
+               "Effect": "Allow",
+               "Principal": "*",
+               "Action": "s3:GetObject",
+               "Resource": "arn:aws:s3:::beta.stemcellcommons.org/*"
+          }
+     ]
+}
+```
+* refinery-beta.aws.stemcellcommons.org.s3-website-us-east-1.amazonaws.com (empty placeholder bucket for Route 53 record, need to be configured to serve static website in properties)
+  * Enable website hosting
