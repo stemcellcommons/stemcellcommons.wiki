@@ -206,6 +206,9 @@ Mouse (mm10) Ensembl    mm10-ensembl    /mnt/galaxy/indices/gene_annotations/mm1
 
 ## AWS account setup
 
+### Rotating EBS backups
+[Setup instructions](https://github.com/refinery-platform/refinery-platform/wiki/AWS-backups#ebs)
+
 ### Failover site
 DNS:
 * `beta.stemcellcommon.org CNAME refinery-beta.aws.stemcellcommons.org` (Namecheap)
