@@ -218,7 +218,6 @@ Mouse (mm10) Ensembl    mm10-ensembl    /mnt/galaxy/indices/gene_annotations/mm1
 
 ### Failover site
 DNS:
-* `beta.stemcellcommon.org CNAME refinery-beta.aws.stemcellcommons.org` (Namecheap)
 * `refinery-beta.aws.stemcellcommons.org ALIAS <ELB name>`
   * Routing Policy: Failover
   * Failover Record Type: Primary
