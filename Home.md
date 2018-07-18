@@ -204,10 +204,16 @@ Mouse (mm10) UCSC       mm10-ucsc       /mnt/galaxy/indices/gene_annotations/mm1
 Mouse (mm10) Ensembl    mm10-ensembl    /mnt/galaxy/indices/gene_annotations/mm10_transcriptome.gff     ensemble        http://www.ensembl.org/info/data/ftp/index.html
 ```
 
-## DNS at Namecheap
+## DNS
+
+### Namecheap
 * `NS` record for `aws.stemcellcommons.org` subdomain
 * `{dev,test,beta}.stemcellcommons.org CNAME refinery-{dev,test,beta}.stemcellcommons.org`
 * URL redirects from `{@,hsci,www}.stemcellcommons.org` to `https://beta.stemcellcommons.org`
+
+### AWS Route 53
+* `refinery-{dev,test,beta}.aws.stemcellcommons.org ALIAS <ELB name>`
+* `galaxy-{dev,test,prod}.aws.stemcellcommons.org CNAME <Galaxy Cloudman master node hostname>`
 
 ## AWS account setup
 * Region: `us-east-1`
@@ -228,7 +234,7 @@ DNS:
   * Evaluate Target Health: No
 
 S3 bucket with failover site contents:
-* beta.stemcellcommons.org.s3-website-us-east-1.amazonaws.com
+* `beta.stemcellcommons.org.s3-website-us-east-1.amazonaws.com`
   * Enable website hosting
   * Bucket Policy:
 ```json
@@ -245,5 +251,5 @@ S3 bucket with failover site contents:
      ]
 }
 ```
-* refinery-beta.aws.stemcellcommons.org.s3-website-us-east-1.amazonaws.com (empty placeholder bucket for Route 53 record, need to be configured to serve static website in properties)
+* `refinery-beta.aws.stemcellcommons.org.s3-website-us-east-1.amazonaws.com` (empty placeholder bucket for Route 53 record, need to be configured to serve static website in properties)
   * Enable website hosting
