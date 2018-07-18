@@ -204,7 +204,14 @@ Mouse (mm10) UCSC       mm10-ucsc       /mnt/galaxy/indices/gene_annotations/mm1
 Mouse (mm10) Ensembl    mm10-ensembl    /mnt/galaxy/indices/gene_annotations/mm10_transcriptome.gff     ensemble        http://www.ensembl.org/info/data/ftp/index.html
 ```
 
+## DNS at Namecheap
+* `NS` record for `aws.stemcellcommons.org` subdomain
+* `{dev,test,beta}.stemcellcommons.org CNAME refinery-{dev,test,beta}.stemcellcommons.org`
+* URL redirects from `{@,hsci,www}.stemcellcommons.org` to `https://beta.stemcellcommons.org`
+
 ## AWS account setup
+* Region: `us-east-1`
+* Terraform state bucket: `stemcellcommons`
 
 ### Rotating EBS backups
 [Setup instructions](https://github.com/refinery-platform/refinery-platform/wiki/AWS-backups#ebs)
