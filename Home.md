@@ -34,7 +34,9 @@ Creating Refinery Platform application stack on AWS:
 1. Create main stack: `python stack.py create`
 1. Add [cleanup incomplete multipart uploads policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html#mpu-abort-incomplete-mpu-lifecycle-config) to the S3 upload bucket
 1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`refinery-{dev,test,beta}.aws.stemcellcommons.org`) to the corresponding ELB address
-1. SSH into the EC2 instance as user `ubuntu` and run Django database migrations in interactive mode to make sure stale [ContentType](https://docs.djangoproject.com/en/1.7/ref/contrib/contenttypes/) instances are deleted: `workon refinery-platform` followed by `manage.py migrate`
+1. SSH into the EC2 instance as user `ubuntu` and run:
+   1. manual deployment steps for the current Refinery release (if any)
+   1. Django database migrations in interactive mode to make sure stale [ContentType](https://docs.djangoproject.com/en/1.7/ref/contrib/contenttypes/) instances are deleted: `workon refinery-platform` followed by `manage.py migrate`
 1. Shut down the Django dev server since it is not used in production on AWS: `supervisorctl stop runserver`
 
 Deleting Refinery Platform application stack on AWS:
