@@ -72,7 +72,7 @@ To start a cluster:
    * Click the toggle to show _Advanced CloudMan options_
    * Change _SLURM cluster with Galaxy_ to _Do not set up cluster type now_
    * Shared cluster string:
-     * `cm-28d680029604c47e24c3a123ca3164aa/shared/2018-03-22--17-57`
+     * `cm-28d680029604c47e24c3a123ca3164aa/shared/2018-09-04--22-23`
    * What type of virtual hardware would you like to use?
      * _c4.xlarge_
    * Click the toggle to show _Advanced cloud launch options_
