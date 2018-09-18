@@ -228,18 +228,18 @@ Mouse (mm10) Ensembl    mm10-ensembl    /mnt/galaxy/indices/gene_annotations/mm1
 
 ### Failover site
 DNS:
-* `refinery-beta.aws.stemcellcommons.org ALIAS <ELB name>`
+* `refinery-prod.aws.stemcellcommons.org ALIAS <ELB name>`
   * Routing Policy: Failover
   * Failover Record Type: Primary
   * Evaluate Target Health: Yes
-* `refinery-beta.aws.stemcellcommons.org ALIAS s3-website-us-east-1.amazonaws.com.`
+* `refinery-prod.aws.stemcellcommons.org ALIAS s3-website-us-east-1.amazonaws.com.`
   * Routing Policy: Failover
   * Failover Record Type: Secondary
   * Evaluate Target Health: No
 
 S3 bucket with failover site contents:
-* `beta.stemcellcommons.org.s3-website-us-east-1.amazonaws.com`
-  * Enable website hosting
+* `hsci.stemcellcommons.org.s3-website-us-east-1.amazonaws.com`
+  * Enable static website hosting
   * Bucket Policy:
 ```json
 {
@@ -250,10 +250,10 @@ S3 bucket with failover site contents:
                "Effect": "Allow",
                "Principal": "*",
                "Action": "s3:GetObject",
-               "Resource": "arn:aws:s3:::beta.stemcellcommons.org/*"
+               "Resource": "arn:aws:s3:::hsci.stemcellcommons.org/*"
           }
      ]
 }
 ```
-* `refinery-beta.aws.stemcellcommons.org.s3-website-us-east-1.amazonaws.com` (empty placeholder bucket for Route 53 record, need to be configured to serve static website in properties)
-  * Enable website hosting
+* `refinery-prod.aws.stemcellcommons.org.s3-website-us-east-1.amazonaws.com` (empty placeholder bucket for Route 53 record, need to be configured to serve static website in properties)
+  * Enable static website hosting (?)
