@@ -1,7 +1,7 @@
 ### Galaxy CloudMan
 [Release 17.05](https://github.com/galaxyproject/cloudman/releases/tag/17.05), CloudLaunch v0.2 (using template cluster `galaxy-1705-base`)
 
-To start a cluster:
+To launch a new cluster instance using a shared cluster string:
 1. Deploy Refinery first to create a VPC
 1. Open https://launch.usegalaxy.org/catalog/appliance/galaxy-cloud in your web browser
 1. On **Select Target Cloud** screen use the following fields:
@@ -14,7 +14,7 @@ To start a cluster:
    * Amazon Web Services access key ID
    * Amazon Web Services secret key
 1. Click **TEST AND USE THESE CREDENTIALS**
-1. Click **NEXT**
+1. Click **NEXT >**
 1. On **Select Appliance Settings** screen:
    * Provide a name for your deployment
      * Enter a name, for example: `galaxy-1705-test` (will be used to name EC2 instances used by the cluster)
@@ -27,10 +27,12 @@ To start a cluster:
    * What type of virtual hardware would you like to use?
      * _c4.xlarge_
    * Click the toggle to show _Advanced cloud launch options_
+   * In which placement zone would you like to launch this appliance?
+     * Select the placement zone of Refinery web instance
    * Which keypair would you like to use for this Virtual Machine?
      * Select your keypair
    * In which network would you like to place this Virtual Machine?
-     * Select the VPC created for Refinery instance that will use this cluster (example: _scc-test (terraform)_)
+     * Select the VPC of Refinery web instance (example: _scc-test (terraform)_)
    * In which subnet would you like to place this Virtual Machine?
      * Select a public subnet (example: _scc-test (terraform public subnet)_)
    * Which internet gateway would you like to use for internet connectivity?
