@@ -42,9 +42,11 @@ Creating Refinery Platform application stack on AWS:
 Deleting Refinery Platform application stack on AWS:
 1. Open AWS Console
 1. Stop EC2 instance that was created by main stack (WebInstance under stack Resources)
-1. Delete main CloudFormation stack (e.g., DevStemCellCommons)
+1. Delete main CloudFormation stack (e.g., `DevStemCellCommons`)
+1. Empty static file and upload S3 buckets (e.g., scc-dev-`{static,upload}`)
 1. If this was a temporary installation:
    1. delete both EBS and RDS snapshots that were created automatically when main stack was deleted
+   1. stop or terminate CloudMan cluster (if one was launched in this VPC)
    1. delete storage infrastructure: `terraform destroy` (check that proposed actions are correct)
 
 ### Galaxy CloudMan
