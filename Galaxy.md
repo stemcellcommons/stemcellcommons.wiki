@@ -15,8 +15,9 @@
 1. Click **TEST AND USE THESE CREDENTIALS**
 1. Click **NEXT >**
 1. On **Select Appliance Settings** screen:
-   * Provide a name for your deployment
-     * Enter a name, for example: `galaxy-1705-test` (will be used to name EC2 instances used by the cluster)
+   * If launching a new cluster instance using a shared cluster string:
+     * Provide a name for your deployment:
+       * For example: `galaxy-1705-test` (will be used to name EC2 instances used by the cluster)
    * If launching a previously stopped instance:
      * Click **Fetch saved clusters**
      * Select the name of a saved cluster from the dropdown
