@@ -26,14 +26,14 @@ Creating Refinery Platform application stack on AWS:
 1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment/terraform/live`
-1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {scc-dev,scc-test,scc-beta}`
+1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {scc-dev,scc-test,scc-prod}`
 1. Edit `terraform.tfvars`
 1. Build/update storage infrastructure: `terraform apply` (check that proposed actions are correct)
 1. `cd ../../`
 1. Edit `aws-config/tags.yaml` and `aws-config/config.yaml`
 1. Create main stack: `python stack.py create`
 1. Add [cleanup incomplete multipart uploads policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html#mpu-abort-incomplete-mpu-lifecycle-config) to the S3 upload bucket
-1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`refinery-{dev,test,beta}.aws.stemcellcommons.org`) to the corresponding ELB address
+1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`refinery-{dev,test,prod}.aws.stemcellcommons.org`) to the corresponding ELB address
 1. SSH into the EC2 instance as user `ubuntu` and run:
    1. manual deployment steps for the current Refinery release (if any)
    1. Django database migrations in interactive mode to make sure stale [ContentType](https://docs.djangoproject.com/en/1.7/ref/contrib/contenttypes/) instances are deleted: `workon refinery-platform` followed by `manage.py migrate`
@@ -49,16 +49,15 @@ Deleting Refinery Platform application stack on AWS:
    1. stop or terminate CloudMan cluster (if one was launched in this VPC)
    1. delete storage infrastructure: `terraform destroy` (check that proposed actions are correct)
 
-
 ## DNS
 
 ### Namecheap
 * `NS` record for `aws.stemcellcommons.org` subdomain
-* `{dev,test,beta}.stemcellcommons.org CNAME refinery-{dev,test,beta}.stemcellcommons.org`
-* URL redirects from `{@,hsci,www}.stemcellcommons.org` to `https://beta.stemcellcommons.org`
+* `{dev,test,prod}.stemcellcommons.org CNAME refinery-{dev,test,prod}.stemcellcommons.org`
+* URL redirects from `{@,hsci,www}.stemcellcommons.org` to `https://prod.stemcellcommons.org`
 
 ### AWS Route 53
-* `refinery-{dev,test,beta}.aws.stemcellcommons.org ALIAS <ELB name>`
+* `refinery-{dev,test,prod}.aws.stemcellcommons.org ALIAS <ELB name>`
 * `galaxy-{dev,test,prod}.aws.stemcellcommons.org CNAME <Galaxy Cloudman master node hostname>`
 
 ## AWS account setup
