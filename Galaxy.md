@@ -1,7 +1,6 @@
 ### Galaxy CloudMan
 [Release 17.05](https://github.com/galaxyproject/cloudman/releases/tag/17.05), CloudLaunch v0.2 (using template cluster `galaxy-1705-base`)
 
-To launch a new cluster instance using a shared cluster string:
 1. Deploy Refinery first to create a VPC
 1. Open https://launch.usegalaxy.org/catalog/appliance/galaxy-cloud in your web browser
 1. On **Select Target Cloud** screen use the following fields:
@@ -18,12 +17,16 @@ To launch a new cluster instance using a shared cluster string:
 1. On **Select Appliance Settings** screen:
    * Provide a name for your deployment
      * Enter a name, for example: `galaxy-1705-test` (will be used to name EC2 instances used by the cluster)
+   * If launching a previously stopped instance:
+     * Click **Fetch saved clusters**
+     * Select the name of a saved cluster from the dropdown
    * What password would you like to use for this CloudMan instance?
      * Enter a password
-   * Click the toggle to show _Advanced CloudMan options_
-   * Change _SLURM cluster with Galaxy_ to _Do not set up cluster type now_
-   * Shared cluster string:
-     * `cm-28d680029604c47e24c3a123ca3164aa/shared/2018-09-04--22-23`
+   * If launching a new cluster instance using a shared cluster string:
+     * Click the toggle to show _Advanced CloudMan options_
+     * Change _SLURM cluster with Galaxy_ to _Do not set up cluster type now_
+     * Shared cluster string:
+       * `cm-28d680029604c47e24c3a123ca3164aa/shared/2018-09-04--22-23`
    * What type of virtual hardware would you like to use?
      * _c4.xlarge_
    * Click the toggle to show _Advanced cloud launch options_
