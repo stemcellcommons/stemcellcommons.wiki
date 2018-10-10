@@ -32,15 +32,9 @@
      * _c4.xlarge_
    * Click the toggle to show _Advanced cloud launch options_
    * In which placement zone would you like to launch this appliance?
-     * Select the placement zone of Refinery web instance
+     * Select the placement zone of Refinery web instance (to avoid data transfer charges)
    * Which keypair would you like to use for this Virtual Machine?
      * Select your keypair
-   * In which network would you like to place this Virtual Machine?
-     * Select the VPC of Refinery web instance (example: _scc-test (terraform)_)
-   * In which subnet would you like to place this Virtual Machine?
-     * Select a public subnet (example: _scc-test (terraform public subnet)_)
-   * Which internet gateway would you like to use for internet connectivity?
-     * Select the gateway (there should be only one available, example: _scc-test (terraform) (igw-7144f909)_)
    * Select _EBS Optimized_
    * Click **LAUNCH**
 1. On the **Launch!** screen wait until the **Status** column shows: _RUNNING_
@@ -57,9 +51,7 @@
 1. Click _Admin_ link to open the CloudMan Admin Console
 1. Click _Switch master to not run jobs_ link
 1. Add cluster name to the newly created Galaxy EBS volume using AWS console (for easier identification later)
-1. Open Route 53 dashboard in AWS console
-1. Switch to _aws.stemcellcommons.org_ hosted zone
-1. Point the CNAME record (example: `galaxy-test.aws.stemcellcommons.org`) to the hostname of the master node (to avoid data egress charges)
+1. Update base_url of the Galaxy instance (using Refinery Django admin) with the new private hostname or private IP of the master node
 
 ## Configuration
 Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
