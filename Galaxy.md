@@ -32,7 +32,7 @@
      * _c4.xlarge_
    * Click the toggle to show _Advanced cloud launch options_
    * In which placement zone would you like to launch this appliance?
-     * Select the placement zone of Refinery web instance (to avoid data transfer charges)
+     * Select the placement zone of Refinery web instance
    * Which keypair would you like to use for this Virtual Machine?
      * Select your keypair
    * Select _EBS Optimized_
