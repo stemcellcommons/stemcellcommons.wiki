@@ -51,7 +51,7 @@
 1. Click _Admin_ link to open the CloudMan Admin Console
 1. Click _Switch master to not run jobs_ link
 1. Add cluster name to the newly created Galaxy EBS volume using AWS console (for easier identification later)
-1. Update base_url of the Galaxy instance (using Refinery Django admin) with the new private hostname or private IP of the master node
+1. Update Route 53 CNAME record of the Galaxy instance (`galaxy-{dev,test,prod}.aws.stemcellcommons.org`) with the hostname of the CloudMan master node
 
 ## Configuration
 Note: Django management commands must be executed from `/srv/refinery-platform/refinery` directory using `refinery-platform` virtualenv. Activate virtualenv by running: `workon refinery-platform`.
