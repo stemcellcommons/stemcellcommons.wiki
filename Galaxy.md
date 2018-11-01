@@ -2,7 +2,7 @@
 [Release 17.05](https://github.com/galaxyproject/cloudman/releases/tag/17.05), CloudLaunch v0.2 (using template cluster `galaxy-1705-base`)
 
 1. Deploy Refinery first to create a VPC
-1. Open https://launch.usegalaxy.org/catalog/appliance/galaxy-cloud in your web browser
+1. Open https://launch.usegalaxy.org/catalog/appliance/galaxy-cloud in your web browser (you will need to login with one of the four auth providers)
 1. On **Select Target Cloud** screen use the following fields:
    * Which version of this appliance would you like to launch?
      * _17.05_
