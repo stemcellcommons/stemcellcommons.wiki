@@ -12,7 +12,7 @@ pip install -r deployment/requirements.txt
 ```
 
 #### AWS deployment
-Requirements: local deployment and Terraform v0.11.10 with AWS provider v1.16.0
+Requirements: local deployment and Terraform v0.11.10 with AWS provider v1.42.0
 ```shell
 aws s3 mb s3://stemcellcommons --region us-east-1
 cd deployment/terraform/live
