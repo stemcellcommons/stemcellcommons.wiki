@@ -16,7 +16,7 @@ Requirements: local deployment and Terraform v0.11.7 with AWS provider v1.16.0
 ```shell
 aws s3 mb s3://stemcellcommons --region us-east-1
 cd deployment/terraform/live
-terraform init \
+terraform init -upgrade \
     -backend-config="bucket=stemcellcommons" \
     -backend-config="region=us-east-1"
 ```
