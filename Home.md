@@ -17,8 +17,8 @@ Requirements: local deployment and Terraform v0.11.10 with AWS provider v1.42.0
 aws s3 mb s3://stemcellcommons --region us-east-1
 cd deployment/terraform/live
 terraform init -upgrade \
-    -backend-config="bucket=stemcellcommons" \
-    -backend-config="region=us-east-1"
+  -backend-config="bucket=stemcellcommons" \
+  -backend-config="region=us-east-1"
 ```
 
 ### Refinery Platform
