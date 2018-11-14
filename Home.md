@@ -32,7 +32,6 @@ Creating Refinery Platform application stack on AWS:
 1. `cd ../../`
 1. Edit `aws-config/tags.yaml` and `aws-config/config.yaml`
 1. Create main stack: `python stack.py create`
-1. Add [cleanup incomplete multipart uploads policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html#mpu-abort-incomplete-mpu-lifecycle-config) to the S3 upload bucket
 1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`refinery-{dev,test,prod}.aws.stemcellcommons.org`) to the corresponding ELB address
 1. SSH into the EC2 instance as user `ubuntu` and run:
    1. manual deployment steps for the current Refinery release (if any)
