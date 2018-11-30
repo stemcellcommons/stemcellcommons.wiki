@@ -59,7 +59,7 @@ Note: Django management commands must be executed from `/srv/refinery-platform/r
 ### Refinery Platform
 Galaxy connection:
 1. Add a _Galaxy_Connector_ instance via Django admin UI (/admin/galaxy_connector/instance/):
-   * Base URL: `http://galaxy-{dev,test,prod}.aws.stemcellcommons.org`
+   * Base URL: `http://galaxy-{dev,test,prod}.aws.stemcellcommons.org` on AWS or `http://192.168.50.1:8080` in Vagrant VM
    * Data URL: `datasets`
    * API URL: `api`
    * API key: obtain from the Galaxy instance web UI after logging in
