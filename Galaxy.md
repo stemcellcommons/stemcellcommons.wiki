@@ -63,7 +63,7 @@ Galaxy connection:
    * Data URL: `datasets`
    * API URL: `api`
    * API key: obtain from the Galaxy instance web UI after logging in
-   * Description: <name of the CloudMan cluster>
+   * Description: `<name of the CloudMan cluster>` (for example: `galaxy-1705-prod`)
 1. Create a workflow engine: `manage.py create_workflowengine <instance_id> <group_name>` (where `instance_id` is the Galaxy_Connector instance ID from above and `group_name` is usually `Public`)
 
 Importing Galaxy workflows:
