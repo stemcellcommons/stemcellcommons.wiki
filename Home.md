@@ -26,7 +26,7 @@ Creating Refinery Platform application stack on AWS (v1.6.7):
 1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment/terraform/live`
-1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {scc-dev,scc-test,scc-prod}`
+1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {dev-scc,test-scc,prod-scc}`
 1. Edit `terraform.tfvars`
 1. Build/update storage infrastructure: `terraform apply` (check that proposed actions are correct)
 1. `cd ../../`
@@ -42,7 +42,7 @@ Deleting Refinery Platform application stack on AWS:
 1. Open AWS Console
 1. Stop EC2 instance that was created by main stack (WebInstance under stack Resources)
 1. Delete main CloudFormation stack (e.g., `DevStemCellCommons`)
-1. Empty static file and upload S3 buckets (e.g., scc-dev-`{static,upload}`)
+1. Empty static file and upload S3 buckets (e.g., dev-scc-`{static,upload}`)
 1. If this was a temporary installation:
    1. delete both EBS and RDS snapshots that were created automatically when main stack was deleted
    1. stop or terminate CloudMan cluster (if one was launched in this VPC)
