@@ -17,7 +17,7 @@
 1. On **Select Appliance Settings** screen:
    * If launching a new cluster instance using a shared cluster string:
      * Provide a name for your deployment:
-       * For example: `galaxy-1705-test` (will be used to name EC2 instances used by the cluster)
+       * For example: `galaxy-1705-test-scc` (will be used to name EC2 instances used by the cluster)
    * If launching a previously stopped instance (not a new instance using a shared cluster string):
      * Click **Fetch saved clusters**
      * Select the name of a saved cluster from the dropdown
