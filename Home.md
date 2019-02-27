@@ -52,8 +52,8 @@ Deleting Refinery Platform application stack on AWS:
 
 ### Namecheap
 * `NS` record for `aws.stemcellcommons.org` subdomain
-* `{dev,test,prod}.stemcellcommons.org CNAME refinery-{dev,test,prod}.stemcellcommons.org`
-* URL redirects from `{@,hsci,www}.stemcellcommons.org` to `https://prod.stemcellcommons.org`
+* `{dev,test,hsci}.stemcellcommons.org CNAME {dev,test,prod}-refinery.aws.stemcellcommons.org`
+* URL redirects from `{@,beta,www}.stemcellcommons.org` to `https://hsci.stemcellcommons.org`
 
 ### AWS Route 53
 * `refinery-{dev,test,prod}.aws.stemcellcommons.org ALIAS <ELB name>`
