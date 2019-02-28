@@ -22,31 +22,31 @@ terraform init -upgrade \
 ```
 
 ### Refinery Platform
-Creating Refinery Platform application stack on AWS (v1.6.7):
+Creating Refinery Platform application stack on AWS (v1.6.8):
 1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment/terraform/live`
 1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {dev-scc,test-scc,prod-scc}`
-1. Edit `terraform.tfvars`
+1. Edit `terraform.tfvars` as necessary
 1. Build/update storage infrastructure: `terraform apply` (check that proposed actions are correct)
-1. `cd ../../`
-1. Edit `aws-config/tags.yaml` and `aws-config/config.yaml`
-1. Create main stack: `python stack.py create`
-1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`refinery-{dev,test,prod}.aws.stemcellcommons.org`) to the corresponding ELB address
-1. SSH into the EC2 instance as user `ubuntu` and run:
+1. Optional: copy the contents of an existing S3 data bucket using `aws s3 sync` command (set `max_concurrent_requests to 100` to improve performance)
+1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`{dev,test,prod}-refinery.aws.stemcellcommons.org`) to the corresponding ELB address
+1. SSH into the app server EC2 instance as user `ubuntu` and run:
    1. manual deployment steps for the current Refinery release (if any)
-   1. Django database migrations in interactive mode to make sure stale [ContentType](https://docs.djangoproject.com/en/1.7/ref/contrib/contenttypes/) instances are deleted: `workon refinery-platform` followed by `manage.py migrate`
+   1. Django database migrations in interactive mode to make sure stale [ContentType](https://docs.djangoproject.com/en/1.8/ref/contrib/contenttypes/) instances are deleted: `workon refinery-platform` followed by `manage.py migrate`
 1. Shut down the Django dev server since it is not used in production on AWS: `supervisorctl stop runserver`
 
-Deleting Refinery Platform application stack on AWS:
-1. Open AWS Console
-1. Stop EC2 instance that was created by main stack (WebInstance under stack Resources)
-1. Delete main CloudFormation stack (e.g., `DevStemCellCommons`)
-1. Empty static file and upload S3 buckets (e.g., dev-scc-`{static,upload}`)
-1. If this was a temporary installation:
-   1. delete both EBS and RDS snapshots that were created automatically when main stack was deleted
-   1. stop or terminate CloudMan cluster (if one was launched in this VPC)
-   1. delete storage infrastructure: `terraform destroy` (check that proposed actions are correct)
+Updating stack Refinery Platform application stack on AWS (for example, when upgrading to a new version):
+1. Take a snapshot of the app server EBS volume
+1. Update `terraform.tfvars` with the new EBS volume snapshot ID
+1. `terraform apply`
+1. Delete the old EBS volume (and optionally its snapshot) that was detached from the app server
+
+Deleting Refinery Platform application stack on AWS (only if this was a temporary installation):
+1. Empty user data and log S3 buckets (e.g., `dev-scc-{media,log}`)
+1. `terraform destroy` (check that proposed actions are correct)
+1. Delete EBS volume that was detached from the app server
+1. Delete RDS snapshot
 
 ## DNS
 
