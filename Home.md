@@ -29,7 +29,7 @@ Creating Refinery Platform application stack on AWS (v1.6.8):
 1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {dev-scc,test-scc,prod-scc}`
 1. Edit `terraform.tfvars` as necessary
 1. Build/update storage infrastructure: `terraform apply` (check that proposed actions are correct)
-1. Optional: copy the contents of an existing S3 data bucket using `aws s3 sync` command (set `max_concurrent_requests to 100` to improve performance)
+1. Optional: copy the contents of an existing S3 data bucket using `aws s3 sync` command (set `max_concurrent_requests` to 50 - 100 depending on the speed of your Internet connection to improve performance)
 1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`{dev,test,prod}-refinery.aws.stemcellcommons.org`) to the corresponding ELB address
 1. SSH into the app server EC2 instance as user `ubuntu` and run:
    1. manual deployment steps for the current Refinery release (if any)
