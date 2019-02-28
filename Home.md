@@ -67,12 +67,14 @@ Deleting Refinery Platform application stack on AWS:
 [Setup instructions](https://github.com/refinery-platform/refinery-platform/wiki/AWS-backups#ebs)
 
 ### Failover site
-DNS:
-* `refinery-prod.aws.stemcellcommons.org ALIAS <ELB name>`
+Note: only works over HTTP (not HTTPS)
+
+DNS settings:
+* `prod-refinery.aws.stemcellcommons.org ALIAS <ELB name>`
   * Routing Policy: Failover
   * Failover Record Type: Primary
   * Evaluate Target Health: Yes
-* `refinery-prod.aws.stemcellcommons.org ALIAS s3-website-us-east-1.amazonaws.com.`
+* `prod-refinery.aws.stemcellcommons.org ALIAS s3-website-us-east-1.amazonaws.com.`
   * Routing Policy: Failover
   * Failover Record Type: Secondary
   * Evaluate Target Health: No
@@ -95,5 +97,4 @@ S3 bucket with failover site contents:
      ]
 }
 ```
-* `refinery-prod.aws.stemcellcommons.org.s3-website-us-east-1.amazonaws.com` (empty placeholder bucket for Route 53 record, need to be configured to serve static website in properties)
-  * Enable static website hosting (?)
+* `prod-refinery.aws.stemcellcommons.org.s3-website-us-east-1.amazonaws.com` (empty placeholder bucket for Route 53 Alias Target: S3 website endpoint, need to be configured to serve static website in properties)
