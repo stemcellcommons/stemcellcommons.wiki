@@ -42,7 +42,7 @@ Updating stack Refinery Platform application stack on AWS (for example, when upg
 1. Update `terraform.tfvars` with the EBS volume snapshot ID
 1. `terraform apply`
 1. Delete the EBS volume if it was detached from the app server and replaced by a new one
-1. Delete EBS volume snapshot (optional)
+1. Delete EBS volume snapshot if not necessary as a backup
 
 Deleting Refinery Platform application stack on AWS (only if this was a temporary installation):
 1. Empty user data and log S3 buckets (e.g., `dev-scc-{media,log}`)
