@@ -37,10 +37,11 @@ Creating Refinery Platform application stack on AWS (v1.6.8):
 1. Shut down the Django dev server since it is not used in production on AWS: `supervisorctl stop runserver`
 
 Updating stack Refinery Platform application stack on AWS (for example, when upgrading to a new version):
-1. Take a snapshot of the app server EBS volume
+1. Stop the app server EC2 instance
+1. Take a snapshot of the app server EBS data volume
 1. Update `terraform.tfvars` with the EBS volume snapshot ID
 1. `terraform apply`
-1. Delete the EBS volume if it was replaced by a new one and detached from the app server
+1. Delete the EBS volume if it was detached from the app server and replaced by a new one
 1. Delete EBS volume snapshot (optional)
 
 Deleting Refinery Platform application stack on AWS (only if this was a temporary installation):
