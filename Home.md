@@ -22,7 +22,7 @@ terraform init -upgrade \
 ```
 
 ### Refinery Platform
-Creating Refinery Platform application stack on AWS (v1.6.8):
+Creating Refinery Platform application stack on AWS (v1.6.9):
 1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment/terraform/live`
