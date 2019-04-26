@@ -32,8 +32,9 @@ Creating Refinery Platform application stack on AWS (v1.6.9):
 1. Optional: copy the contents of an existing S3 user data bucket using AWS CLI, for example: `aws s3 sync s3://prod-scc-media s3://test-scc-media`; it should take 10 - 20 minutes per terabyte (to improve performance set `max_concurrent_requests` in `~/.aws/config` to 100 - 200 depending on the speed of your Internet connection)
 1. Open Route 53 dashboard in AWS console, switch to aws.stemcellcommons.org hosted zone and point the A record (`{dev,test,prod}-refinery.aws.stemcellcommons.org`) to the corresponding ELB address
 1. SSH into the app server EC2 instance as user `ubuntu` and run:
-   1. manual deployment steps for the current Refinery release (if any)
+   1. Manual deployment steps for the current Refinery release (if any)
    1. Django database migrations in interactive mode to make sure stale [ContentType](https://docs.djangoproject.com/en/1.8/ref/contrib/contenttypes/) instances are deleted: `workon refinery-platform` followed by `manage.py migrate`
+   1. Solr index update (`manage.py update_index`) if the name of the S3 user data bucket has been changed (otherwise, all file URLs will point to the old bucket)
 1. Shut down the Django dev server since it is not used in production on AWS: `supervisorctl stop runserver`
 
 Updating stack Refinery Platform application stack on AWS (for example, when upgrading to a new version):
