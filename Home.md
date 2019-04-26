@@ -26,7 +26,7 @@ Creating Refinery Platform application stack on AWS (v1.6.9):
 1. Check out appropriate branch, e.g.: `git checkout master`
 1. Switch to deployment virtualenv: `workon refinery-deployment`
 1. `cd deployment/terraform/live`
-1. Switch to the correct workspace (or create one if necessary): `terraform workspace select {dev-scc,test-scc,prod-scc}`
+1. Switch to the correct workspace: `terraform workspace select {dev-scc,test-scc,prod-scc}` (or create one if necessary: `terraform workspace new {dev-scc,test-scc,prod-scc}`)
 1. Edit `terraform.tfvars` as necessary
 1. Build/update storage infrastructure: `terraform apply` (check that proposed actions are correct)
 1. Optional: copy the contents of an existing S3 user data bucket using AWS CLI, for example: `aws s3 sync s3://prod-scc-media s3://test-scc-media`; it should take 10 - 15 minutes per terabyte (in `~/.aws/config` set `max_concurrent_requests = 200` and `max_queue_size = 10000` to improve performance)
